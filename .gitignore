@@ -1,0 +1,22 @@
+
+# Python virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Original and generated datasets
+data/raw/
+data/cleaned/
+data/processed/
+
+# Local reports that may contain project data
+reports/
+
+# Environment variables and credentials
+.env
+.env.*
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
