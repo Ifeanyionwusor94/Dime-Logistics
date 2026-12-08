@@ -1,1 +1,313 @@
 # Dime-Logistics
+
+# Dime Logistics — Intercity Transit Project
+
+## 1. Project Overview
+
+The Dime Logistics Intercity Transit Project is a
+collaborative Group 5 project involving Data Science,
+Data Analytics, Business Analysis and Project Management.
+
+This repository focuses on data profiling, data quality
+assessment, data cleaning, validation and preparation
+of logistics datasets for downstream analysis.
+
+## 2. Project Objectives
+
+The objectives of this workstream are to:
+
+- Assess the structure and quality of logistics datasets.
+- Identify missing values and duplicate records.
+- Investigate inconsistent identifiers.
+- Evaluate candidate primary and composite keys.
+- Validate relationships between datasets.
+- Standardise data formats and data types.
+- Investigate anomalies and potential outliers.
+- Develop a reproducible data-cleaning pipeline.
+- Prepare reliable datasets for downstream analytics
+  and potential machine learning applications.
+
+## 3. Author and Role
+
+- Author: Ifeanyi Onwusor
+- Role: Data Scientist
+- Team: Group 5
+- Organisation: Dime Logistics
+- Project: Intercity Transit Project
+
+## 4. Dataset Description
+
+The project contains 11 source files, comprising
+10 CSV datasets and one Excel data dictionary.
+
+| File | Description |
+|---|---|
+| Carrier_Master.csv | Carrier reference data |
+| Customer_Master.csv | Customer reference data |
+| Delay_Log.csv | Shipment delay records |
+| Driver_Master.csv | Driver reference data |
+| Hub_Master.csv | Logistics hub reference data |
+| Hub_Staffing_Weekly.csv | Weekly hub staffing data |
+| Lane_Master.csv | Transportation lane reference data |
+| Scan_Events.csv | Shipment scanning events |
+| Shipments.csv | Shipment records |
+| Weather_Daily.csv | Daily weather records |
+| Dime_Data_Dictionary.xlsx | Dataset definitions and metadata |
+
+Dataset descriptions are preliminary and subject to
+verification against the official data dictionary.
+
+## 5. Technology Stack
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- OpenPyXL
+- Visual Studio Code
+- Windows PowerShell
+- Git
+- GitHub
+- Python Virtual Environment
+
+## 6. Repository Structure
+
+```text
+Dime-Logistics/
+│
+├── data/
+│   ├── raw/
+│   ├── cleaned/
+│   └── processed/
+│
+├── documentation/
+├── notebooks/
+├── reports/
+├── scripts/
+│   ├── 01_data_profiling.py
+│   ├── 02_data_quality_assessment.py
+│   ├── 03_missing_value_investigation.py
+│   ├── 04_hub_identifier_investigation.py
+│   ├── 05_duplicate_record_investigation.py
+│   └── 06_primary_key_investigation.py
+│
+├── tests/
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
+
+The structure includes local working directories
+that are intentionally excluded from GitHub.
+
+## 7. Environment Setup
+
+### Clone the repository
+
+```powershell
+git clone https://github.com/Ifeanyionwusor94/Dime-Logistics.git
+cd Dime-Logistics
+```
+
+### Switch to the development branch
+
+```powershell
+git switch data-cleaning
+```
+
+### Create a virtual environment
+
+```powershell
+python -m venv .venv
+```
+
+### Activate the virtual environment
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### Install project dependencies
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+### Prepare the local directories
+
+```powershell
+New-Item -ItemType Directory -Force -Path data/raw,data/cleaned,data/processed,reports,documentation,notebooks,tests
+```
+
+Obtain the source datasets through the authorised
+project data-sharing channel and place them in
+the data/raw directory.
+
+## 8. Data-Cleaning Methodology
+
+The data preparation workflow follows a structured
+and reproducible approach:
+
+1. Data acquisition
+2. Data understanding
+3. Initial data profiling
+4. Data quality assessment
+5. Missing value investigation
+6. Identifier consistency investigation
+7. Duplicate record investigation
+8. Primary and composite key validation
+9. Data type standardisation
+10. Outlier investigation
+11. Business rule validation
+12. Foreign key validation
+13. Data cleaning and transformation
+14. Post-cleaning quality assessment
+15. Data integration and preparation
+16. Documentation and handover
+
+## 9. Script Execution
+
+Run the following commands from the project root
+directory in the VS Code PowerShell terminal.
+
+### Data profiling
+
+```powershell
+python scripts/01_data_profiling.py
+```
+
+### Data quality assessment
+
+```powershell
+python scripts/02_data_quality_assessment.py
+```
+
+### Missing value investigation
+
+```powershell
+python scripts/03_missing_value_investigation.py
+```
+
+### Hub identifier investigation
+
+```powershell
+python scripts/04_hub_identifier_investigation.py
+```
+
+### Duplicate record investigation
+
+```powershell
+python scripts/05_duplicate_record_investigation.py
+```
+
+### Primary key investigation
+
+```powershell
+python scripts/06_primary_key_investigation.py
+```
+
+## 10. Data Quality Assessment
+
+The initial investigation evaluates:
+
+- Dataset dimensions
+- Column data types
+- Missing values
+- Exact duplicate records
+- Identifier formatting inconsistencies
+- Candidate primary key uniqueness
+- Potential referential integrity issues
+
+Detailed investigation results are maintained
+in local reports and may be shared through
+authorised project channels.
+
+## 11. Generated Reports
+
+The following reports have been generated locally:
+
+- data_inventory.csv
+- column_quality_report.csv
+- missing_values_report.csv
+- missing_value_investigation.csv
+- hub_identifier_investigation.csv
+- duplicate_records_report.csv
+- primary_key_investigation.csv
+
+## 12. Project Progress
+
+- [x] Development environment setup
+- [x] GitHub repository configuration
+- [x] Dataset acquisition
+- [x] Initial data profiling
+- [x] Data quality assessment
+- [x] Missing value investigation
+- [x] Hub identifier investigation
+- [x] Duplicate record investigation
+- [x] Primary key investigation script
+- [ ] Primary key results interpretation
+- [ ] Composite key validation
+- [ ] Data type standardisation
+- [ ] Outlier investigation
+- [ ] Business rule validation
+- [ ] Foreign key validation
+- [ ] Data cleaning and transformation
+- [ ] Post-cleaning quality assessment
+- [ ] Data integration
+- [ ] Final documentation and handover
+
+## 13. Version Control Strategy
+
+The repository uses a branch-based Git workflow.
+
+- main: Stable project branch.
+- data-cleaning: Active development branch for
+  data quality investigation and preparation.
+
+Changes are reviewed, tested and committed
+incrementally before being considered for
+integration into the main branch.
+
+## 14. Data Confidentiality
+
+Raw datasets, cleaned datasets, processed datasets,
+generated reports, virtual environments and sensitive
+configuration files are excluded from version control
+through the .gitignore configuration.
+
+Source data must not be publicly distributed without
+appropriate authorisation.
+
+Original datasets are preserved in their raw form.
+Cleaning transformations will be applied to separate
+working copies.
+
+## 15. Limitations and Pending Decisions
+
+- Formal primary and composite key definitions
+  require validation.
+- Missing value treatment requires business context.
+- Duplicate removal rules require confirmation.
+- Identifier correction rules require validation.
+- Project-specific acceptance criteria require
+  confirmation from relevant stakeholders.
+- Proposed cleaning decisions must not be treated
+  as approved business rules.
+
+## 16. Project Status
+
+Current phase: Data Quality Investigation
+
+The project is under active development.
+Data quality issues are being investigated before
+permanent cleaning transformations are applied.
+
+## 17. Acknowledgements
+
+Dime Logistics Group 5 project team:
+
+- Data Science
+- Data Analytics
+- Business Analysis
+- Project Management
