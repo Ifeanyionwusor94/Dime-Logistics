@@ -311,3 +311,65 @@ Dime Logistics Group 5 project team:
 - Data Analytics
 - Business Analysis
 - Project Management
+
+
+## 7. Composite Key Investigation
+
+### Objective
+
+To investigate candidate primary and composite keys,
+assess their completeness and uniqueness, and establish
+suitable identifiers for downstream data integration.
+
+### Script
+
+`scripts/07_composite_key_investigation.py`
+
+### Methodology
+
+- Evaluate individual and composite candidate keys.
+- Identify missing key values.
+- Identify duplicate key combinations.
+- Calculate key uniqueness percentages.
+- Compare raw records with records after excluding
+  exact duplicates in memory.
+- Independently verify Shipment_ID and Event_ID.
+
+### Key Findings
+
+| Dataset | Proposed Primary Key | Unique Keys | Uniqueness |
+|---|---|---:|---:|
+| Shipments | Shipment_ID | 9004 | 100% |
+| Scan_Events | Event_ID | 52950 | 100% |
+| Delay_Log | Delay_ID | 1257 | 100% |
+
+The Shipments and Scan_Events results apply after
+excluding exact duplicates in memory.
+
+Shipment_ID and Load_Batch_ID form a technically unique
+composite key. However, Shipment_ID alone is sufficient
+for uniqueness in the investigated dataset.
+
+Composite keys containing Hub_ID or Delay_Reason
+were incomplete because of missing values.
+
+Independent verification confirmed 9004 distinct
+Shipment_ID values, correcting the earlier reported
+figure of 900 for the current dataset.
+
+### Generated Report
+
+`reports/composite_key_investigation.csv`
+
+### Status
+
+Preliminary technical investigation completed.
+
+Candidate keys remain subject to business validation
+and formal approval.
+
+No original dataset records have been modified.
+
+### Next Stage
+
+Foreign key validation and referential integrity assessment.
