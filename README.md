@@ -373,3 +373,119 @@ No original dataset records have been modified.
 ### Next Stage
 
 Foreign key validation and referential integrity assessment.
+
+
+
+## 8. Foreign Key Validation and Referential Integrity
+
+### Objective
+
+Assess relationships between operational datasets and master
+datasets to identify missing foreign keys, unmatched identifiers,
+duplicate reference keys and potential join integrity issues.
+
+### Investigation Script
+
+`scripts/08_foreign_key_validation.py`
+
+### Generated Reports
+
+- `reports/foreign_key_validation.csv`
+- `reports/foreign_key_unmatched_identifiers.csv`
+
+### Investigation Findings
+
+A total of 13 candidate foreign key relationships were investigated.
+
+| Relationship | Missing Keys | Unmatched Rows |
+|---|---:|---:|
+| Shipments to Customer_Master | 40 | 0 |
+| Shipments to Driver_Master | 35 | 0 |
+| Scan_Events to Hub_Master | 17,808 | 337 |
+
+The remaining 10 relationships had no missing or unmatched
+foreign keys reported.
+
+### Customer Master Investigation
+
+- Original records: 912
+- Exact duplicate records: 3
+- Additional duplicate Customer_ID occurrences: 9
+- Customer segment conflicts resolved through simulated normalisation: 9
+- Simulated cleaned records: 900
+- Remaining duplicate Customer_IDs: 0
+- Lost Customer_IDs: 0
+
+The conflicting customer segment values were attributable
+to inconsistent capitalisation.
+
+A simulated left join between Shipments and the standardised
+Customer_Master produced 9,004 shipment records without
+generating additional rows.
+
+### Hub Identifier Investigation
+
+- Original scan records: 53,130
+- Missing Hub_ID values: 17,808
+- Unmatched non-null Hub_ID values before normalisation: 337
+- Unmatched non-null Hub_ID values after normalisation: 0
+- Additional rows generated during simulated join: 0
+
+All missing Hub_ID values occurred within the following
+event categories:
+
+| Event Type | Missing Hub IDs |
+|---|---:|
+| Picked Up | 9,036 |
+| Delivered | 8,680 |
+| Returned to Sender | 92 |
+| Total | 17,808 |
+
+These missing values are potentially structurally applicable
+to non-hub events and require business confirmation before
+being classified as not applicable.
+
+### Missing Shipment Identifier Investigation
+
+After excluding exact duplicate shipment records in memory:
+
+| Metric | Records |
+|---|---:|
+| Total shipments | 9,004 |
+| Missing Customer_ID only | 40 |
+| Missing Driver_ID only | 35 |
+| Both identifiers missing | 0 |
+| At least one identifier missing | 75 |
+| Both identifiers populated | 8,929 |
+
+Approximately 0.83% of shipment records have either
+Customer_ID or Driver_ID missing.
+
+### Proposed Cleaning Rules
+
+- Standardise Customer_Segment capitalisation.
+- Remove confirmed duplicate customer records.
+- Standardise Hub_ID values using whitespace removal
+  and consistent capitalisation.
+- Preserve potentially legitimate missing Hub_ID values
+  pending business confirmation.
+- Retain and flag missing Customer_ID values.
+- Retain and flag missing Driver_ID values.
+- Avoid assigning fabricated identifiers.
+- Validate join cardinality before dataset integration.
+
+### Status
+
+Preliminary foreign key investigation completed.
+
+Proposed cleaning rules and dataset relationships remain
+subject to business validation and formal approval.
+
+Supplementary investigation commands require incorporation
+into a reproducible script before final handover.
+
+No original dataset records have been modified.
+
+### Next Stage
+
+Data type validation and format consistency assessment.
