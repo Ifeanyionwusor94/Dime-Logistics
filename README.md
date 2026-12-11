@@ -696,3 +696,109 @@ No predictive model has been trained.
 ### Next Stage
 
 Stage 11: Provisional Modelling Dataset Preparation.
+
+
+## 11. Revised Prediction Target and Timestamp Validation
+
+### 11.1 Purpose
+
+The revised prediction target investigation improves shipment
+eligibility assessment, delivery deadline classification,
+timestamp standardisation and delivery scan reconciliation.
+
+### 11.2 Python Scripts
+
+- scripts/09b_revised_prediction_target_investigation.py
+- scripts/09c_timestamp_format_validation.py
+
+### 11.3 Timestamp Quality Investigation
+
+The original timestamp parsing method produced 108 pickup
+timestamp parsing failures despite having no missing source
+pickup values.
+
+A comparison between default and day-first mixed-format
+parsing produced 3,254 different interpretations.
+
+Further format-specific investigation identified:
+
+- 8 ambiguous slash-separated pickup timestamps.
+- 56 ambiguous slash-separated scan timestamps.
+- 115 records supporting the day-first convention.
+- Zero month-first-only records.
+
+An explicit timestamp parser was implemented to support:
+
+- ISO year-first timestamps.
+- ISO timestamps containing the T separator.
+- Dotted year-first timestamps.
+- Day-first slash-separated timestamps.
+- Named-month timestamps with AM/PM notation.
+
+### 11.4 Final Timestamp Parsing Results
+
+| Timestamp | Unparsed records |
+|---|---:|
+| Pickup_DateTime | 0 |
+| Promised_Delivery_Date | 0 |
+| Delivery_DateTime | 60 |
+| Event_DateTime | 0 |
+
+The 60 unparsed actual delivery timestamps are consistent
+with the previously identified missing source values.
+
+### 11.5 Revised Prediction Target Results
+
+| Metric | Result |
+|---|---:|
+| Original shipment records | 9,029 |
+| Exact duplicates excluded | 25 |
+| Deduplicated shipment records | 9,004 |
+| Eligible shipments | 8,641 |
+| Excluded shipments | 363 |
+| On-time deliveries | 7,097 |
+| Late deliveries | 1,544 |
+| Late delivery percentage | 17.87% |
+| Eligible original delivery timestamps | 8,574 |
+| Eligible scan fallback shipments | 67 |
+| Unique eligible shipment IDs | 8,641 |
+
+### 11.6 Provisional Business Rules
+
+- Delivery deadline: 18:00 on the promised delivery date.
+- Observation cutoff: 30 September 2026, 23:59:59.
+- Slash-separated dates are provisionally interpreted
+  using DD/MM/YYYY.
+- Validated delivery scan timestamps may provide a
+  fallback for unresolved actual delivery timestamps,
+  subject to Data Analyst approval.
+
+### 11.7 Generated Reports
+
+- reports/revised_prediction_target_summary.csv
+- reports/delivery_scan_reconciliation.csv
+- reports/prospective_scoring_summary.csv
+- reports/revised_exclusion_summary.csv
+- reports/timestamp_format_validation.csv
+
+### 11.8 Outstanding Dependencies and Limitations
+
+- Data Analyst confirmation of the day-first convention.
+- Validation of delivery scan fallback reliability.
+- Business confirmation of the delivery deadline.
+- Confirmation of the common reporting clock.
+- Confirmation of original promised delivery semantics.
+- Historical as-of open shipment status remains unverified.
+- Prediction target and scoring point remain provisional.
+- Feature availability must be reviewed against the
+  revised scoring point.
+
+No original source records have been modified.
+
+No predictive model has been trained.
+
+### 11.9 Next Stage
+
+Prepare the provisional modelling dataset, validate
+feature availability, prevent data leakage and establish
+a chronological model evaluation strategy.
