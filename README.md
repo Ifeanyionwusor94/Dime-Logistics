@@ -489,3 +489,117 @@ No original dataset records have been modified.
 ### Next Stage
 
 Data type validation and format consistency assessment.
+
+
+
+## 9. Prediction Target and Scoring Point Investigation
+
+### Objective
+
+Define and validate a binary classification target for
+predicting late shipment deliveries before the delivery
+outcome is known.
+
+### Investigation Script
+
+`scripts/09_prediction_target_investigation.py`
+
+### Proposed Prediction Target
+
+Target variable: `Late_Delivery`
+
+- 0 = Delivered on or before the promised delivery date.
+- 1 = Delivered after the promised delivery date.
+
+The comparison uses calendar dates rather than exact
+delivery times because the promised delivery field
+contains a date without a specified time.
+
+### Proposed Scoring Point
+
+The model will provisionally generate a late delivery
+risk prediction at shipment pickup.
+
+Only information available at or before pickup should
+be used as predictive features.
+
+### Shipment Identifier Validation
+
+| Metric | Result |
+|---|---:|
+| Original records | 9029 |
+| Exact duplicate records | 25 |
+| Records after duplicate exclusion | 9004 |
+| Unique Shipment IDs | 9004 |
+| Remaining duplicate Shipment IDs | 0 |
+| Missing Shipment IDs | 0 |
+
+Shipment_ID is technically suitable as a candidate
+primary key after exact duplicate exclusion.
+
+### Prediction Target Distribution
+
+| Metric | Result |
+|---|---:|
+| Deduplicated records | 9004 |
+| Eligible modelling records | 8467 |
+| Excluded records | 537 |
+| On-time records | 7696 |
+| Late records | 771 |
+| On-time percentage | 90.89% |
+| Late delivery percentage | 9.11% |
+
+### Exclusion Reasons
+
+| Reason | Records |
+|---|---:|
+| Not delivered | 358 |
+| Missing or invalid pickup only | 107 |
+| Missing or invalid actual delivery only | 59 |
+| Delivery before pickup only | 9 |
+| Delivery and promised dates before pickup | 3 |
+| Missing or invalid pickup and actual delivery | 1 |
+| Total | 537 |
+
+### Class Imbalance
+
+The target distribution indicates class imbalance,
+with late deliveries representing approximately 9.11%
+of eligible records.
+
+Model evaluation should include precision, recall,
+F1-score, ROC-AUC and PR-AUC.
+
+### Data Leakage Prevention
+
+The following outcome-related variables must not be
+used as direct predictive features at pickup:
+
+- Delivery_DateTime
+- Final Delivery_Status
+- Delay_Reason recorded after pickup
+- Hours_Late_Recorded
+- Scan events occurring after pickup
+- Actual transit duration
+
+### Generated Reports
+
+- reports/prediction_target_summary.csv
+- reports/prediction_target_exceptions.csv
+
+### Outstanding Approvals and Limitations
+
+- Business approval of the prediction target.
+- Business approval of the pickup scoring point.
+- Confirmation of exact duplicate removal rules.
+- Confirmation of the promised delivery deadline.
+- Review of excluded and unresolved shipment records.
+- Confirmation of feature availability at pickup.
+- Revalidation against the approved cleaned dataset.
+
+The current modelling population excludes non-delivered
+shipments and therefore does not represent every
+possible shipment outcome.
+
+No original records have been modified.
+No predictive model has been trained.
