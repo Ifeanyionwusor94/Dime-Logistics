@@ -603,3 +603,96 @@ possible shipment outcome.
 
 No original records have been modified.
 No predictive model has been trained.
+
+
+
+## 10. Feature Selection and Feature Register
+
+### Objective
+
+Identify, classify and document potential predictive features
+for the delivery delay prediction model while minimising
+data leakage and maintaining operational relevance.
+
+### Investigation Script
+
+`scripts/10_feature_selection_investigation.py`
+
+### Methodology
+
+- Review source variables across the available datasets.
+- Assess potential predictive relevance.
+- Investigate availability at the proposed pickup scoring point.
+- Identify potential data leakage risks.
+- Separate predictive variables from identifiers and joining keys.
+- Identify variables requiring transformation.
+- Propose additional engineered features.
+
+### Feature Classification Results
+
+| Classification | Variable Count |
+|---|---:|
+| Candidate | 17 |
+| Conditional candidate | 8 |
+| Exclude | 5 |
+| Exclude current period | 2 |
+| Identifier only | 1 |
+| Join only | 15 |
+| Review | 9 |
+| Target only | 2 |
+| Transform | 4 |
+| Total | 63 |
+
+### Key Findings
+
+- 63 source variables were assessed and classified.
+- 17 variables were identified as preliminary candidates.
+- 8 variables were classified as conditional candidates.
+- 15 variables were designated for dataset joining only.
+- 9 variables require further investigation.
+- 4 variables require transformation.
+- 8 additional engineered features were proposed.
+
+### Generated Reports
+
+- `reports/feature_register.csv`
+- `reports/feature_selection_summary.csv`
+- `reports/engineered_feature_register.csv`
+
+### Data Leakage Prevention
+
+Variables containing information generated after the proposed
+scoring point must not be used as predictive inputs.
+
+Actual delivery outcomes and target-related information must
+be separated from model predictors.
+
+Current-period operational summaries must be excluded unless
+their availability at the scoring point can be demonstrated.
+
+### Outstanding Dependencies
+
+- Business approval of the prediction target and scoring point.
+- Confirmation of feature availability at pickup.
+- Validation of dataset relationships and joining rules.
+- Confirmation of data cleaning and transformation rules.
+- Statistical feature selection and predictive relevance testing.
+- Fairness and model stability assessment.
+
+### Current Status
+
+Preliminary feature selection and feature register investigation
+completed.
+
+All three generated reports have been verified for record counts.
+
+Feature classifications remain provisional.
+
+No original records have been modified.
+No datasets have been joined.
+No statistical feature selection has been performed.
+No predictive model has been trained.
+
+### Next Stage
+
+Stage 11: Provisional Modelling Dataset Preparation.
