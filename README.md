@@ -1054,3 +1054,262 @@ and reusable baseline pipelines.
 Model fitting remains subject to required
 data and feature validation.
 
+
+
+---
+
+## Stage 11 — Provisional Modelling Dataset Preparation
+
+### Status
+
+- Technical preparation: Completed
+- Dataset classification: Provisional
+- Formal dataset approval: Pending
+- Model fitting authorization: Not granted
+- Model training: Not performed
+- Jira work item: G5ITP-31
+- Date: 13 December 2026
+
+### Python Script
+
+`scripts/11_provisional_modelling_dataset.py`
+
+### Objective
+
+Prepare a reproducible historical modelling dataset
+using the corrected Stage 9D historical labels,
+Stage 10B provisional feature allowlist and approved
+prototype prediction target and scoring specification.
+
+The preparation process preserves historical records,
+separates predictors from outcome-related information,
+investigates temporal leakage risks and establishes
+provisional chronological evaluation partitions.
+
+### Methodology
+
+Stage 11 consists of the following components:
+
+1. Part A — Configuration and preparation.
+2. Part B — Historical label validation.
+3. Part C1 — Shipment feature integration.
+4. Part C2 — Provisional feature engineering.
+5. Part D1 — Feature quality investigation.
+6. Part D2 — Scoring-time availability and structural
+   leakage validation.
+7. Part E — Predictor, target and metadata separation.
+8. Part F — Chronological dataset partitioning.
+9. Part G — Provisional dataset export and validation.
+
+### Historical Modelling Population
+
+| Metric | Result |
+|---|---:|
+| Unique historical shipments | 8646 |
+| On-time shipments | 7097 |
+| Late shipments | 1549 |
+| Late delivery rate | 17.92% |
+| Provisional predictors | 10 |
+| Target variables | 1 |
+| Final audit metadata fields | 37 |
+| Records removed during Stage 11 | 0 |
+
+### Provisional Predictor Allowlist
+
+Direct features:
+
+- Service_Level
+- Weight_kg
+- Parcel_Count
+- Promised_Transit_Days
+
+Engineered features:
+
+- Pickup_Hour
+- Pickup_DayOfWeek
+- Pickup_Month
+- Is_Weekend
+- Weight_Per_Parcel
+- Hours_Until_Deadline
+
+All ten predictors remain subject to historical
+scoring-time availability verification and approval.
+
+Outcome-related fields, shipment identifiers,
+retrospective correction indicators and audit metadata
+are excluded from the predictor matrix.
+
+### Target Variable
+
+`Late_Delivery`
+
+- Class 0: Delivery at or before the original
+  promised delivery date at 18:00.
+- Class 1: Delivery strictly after the original
+  promised delivery date at 18:00.
+
+The approved prototype uses a common-clock assumption,
+with timezone and daylight-saving validation pending.
+
+### Feature Quality Findings
+
+- 88 service-level values provisionally standardized.
+- 9 original service-level categories consolidated
+  into 3 categories.
+- 13 shipments contain incomplete predictors.
+- 20 shipments require retrospective feature review.
+- Numerical outliers retained for investigation.
+- No missing values imputed.
+- No numerical values capped or removed.
+- No scaling or model-specific encoding performed.
+
+### Chronological Dataset Partitioning
+
+A provisional 70:15:15 chronological split was
+constructed using corrected historical pickup
+timestamps for retrospective partition planning.
+
+| Partition | Records | On Time | Late | Late Rate |
+|---|---:|---:|---:|---:|
+| Training | 6052 | 5214 | 838 | 13.85% |
+| Validation | 1297 | 986 | 311 | 23.98% |
+| Testing | 1297 | 897 | 400 | 30.84% |
+| Total | 8646 | 7097 | 1549 | 17.92% |
+
+Temporal boundaries:
+
+- Validation start: 2026-07-16 09:35:00
+- Testing start: 2026-08-24 08:38:00
+- Observation cutoff: 2026-09-30 23:59:59
+
+The increasing late delivery rate across partitions
+indicates a change in the observed target distribution.
+Further investigation is required before concluding
+that concept drift has occurred.
+
+### Temporal Leakage and Governance Findings
+
+| Metric | Records |
+|---|---:|
+| Training outcome boundary conflicts | 93 |
+| Validation outcome boundary conflicts | 83 |
+| Testing outcome boundary conflicts | 0 |
+| Total outcome boundary conflicts | 176 |
+| Without known outcome boundary conflicts | 8470 |
+| Partition assignment reviews | 8 |
+| Combined audit review required | 196 |
+| Without combined audit flags | 8450 |
+| Verified label availability | 0 |
+| Authorized for model fitting | 0 |
+
+All historical records have been retained for audit
+and reproducibility purposes.
+
+Outcome event timestamps do not establish when labels
+became available to the historical scoring system.
+
+The 8470 records without known outcome boundary
+conflicts and the 8450 records without combined audit
+flags must not be interpreted as approved modelling
+populations.
+
+Retrospective review indicators are not operational
+scoring eligibility rules or model predictors.
+
+### Validation Results
+
+| Component | Passed | Failed |
+|---|---:|---:|
+| Historical label validation | 20 | 0 |
+| Shipment feature integration | 14 | 0 |
+| Feature engineering | 16 | 0 |
+| Feature quality investigation | 13 | 0 |
+| Structural leakage validation | 23 | 0 |
+| Dataset separation | 27 | 0 |
+| Chronological partitioning | 21 | 0 |
+| Final dataset validation | 26 | 0 |
+| Total | 160 | 0 |
+
+The local pipeline reports 160 successful programmed
+validation checks.
+
+These checks support technical reproducibility and
+structural integrity but do not constitute independent
+raw-data verification, formal temporal leakage
+clearance or dataset approval.
+
+### Local Dataset Outputs
+
+Directory:
+
+`data/processed/stage11_provisional/`
+
+The pipeline generates twelve local CSV files:
+
+| Dataset | Predictor File | Target File | Metadata File |
+|---|---|---|---|
+| Complete | all_X_provisional.csv | all_y_provisional.csv | all_metadata_provisional.csv |
+| Training | train_X_provisional.csv | train_y_provisional.csv | train_metadata_provisional.csv |
+| Validation | validation_X_provisional.csv | validation_y_provisional.csv | validation_metadata_provisional.csv |
+| Testing | test_X_provisional.csv | test_y_provisional.csv | test_metadata_provisional.csv |
+
+All exported files are subject to content readback
+verification and SHA-256 file hashing.
+
+The predictor, target and metadata files must retain
+their original row alignment. They must not be sorted
+or filtered independently.
+
+Record-level datasets are intended for local storage
+and must not be committed to the GitHub repository.
+
+### Final Aggregate Evidence
+
+Generated in the local `reports/` directory:
+
+- stage11_final_partition_governance.csv
+- stage11_final_review_overlap.csv
+- stage11_export_manifest.csv
+- stage11_final_validation_checks.csv
+- stage11_final_dataset_summary.csv
+
+### Reproducibility
+
+Run the prerequisite Stage 9D and Stage 10B scripts
+to regenerate their required local outputs.
+
+Execute Stage 11 from the project root:
+
+```powershell
+python scripts/11_provisional_modelling_dataset.py
+```
+
+The pipeline prepares provisional datasets and
+validation reports without training a predictive model.
+
+### Outstanding Dependencies
+
+Before baseline model fitting:
+
+- Obtain authoritative cleaned dataset approval.
+- Verify historical scoring-time feature availability.
+- Establish historical label availability.
+- Resolve original pickup timestamp exceptions.
+- Confirm numerical outliers and weight units.
+- Approve service-level standardization.
+- Validate timezone and daylight-saving assumptions.
+- Investigate completed-shipment selection bias.
+- Obtain formal model fitting authorization.
+
+### Conclusion
+
+Stage 11 has completed provisional historical
+modelling dataset preparation, including feature
+engineering, structural leakage validation,
+chronological partitioning and local dataset export.
+
+The dataset remains provisional.
+
+No baseline or candidate predictive model has been
+trained.
+
