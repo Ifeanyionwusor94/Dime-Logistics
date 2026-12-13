@@ -902,3 +902,155 @@ python scripts/09d_timestamp_reconciliation.py
 
 Stage 10B - Revised Feature Selection and
 Scoring-Time Availability Review.
+
+
+
+## 13. Stage 10B - Revised Feature Selection and Scoring-Time Availability Review
+
+### Date
+13 December 2026
+
+### Objective
+
+Review the original feature register against the
+approved pickup-scoring specification and corrected
+Stage 9D historical prediction target.
+
+Prevent temporal data leakage and establish a
+provisional baseline feature allowlist.
+
+### Python Implementation
+
+Script:
+`scripts/10b_scoring_time_feature_review.py`
+
+### Reference Population
+
+- Unique shipments: 9,004
+- Eligible historical shipments: 8,646
+- Excluded shipments: 358
+- On-time deliveries: 7,097
+- Late deliveries: 1,549
+- Late-delivery rate: 17.92%
+
+Reference: Prediction Target and Scoring Point v1.3.
+
+### Source Feature Classification
+
+| Decision | Feature Count |
+|---|---:|
+| Join only | 18 |
+| Conditional candidate | 16 |
+| Exclude initial baseline | 8 |
+| Hold for temporal validation | 8 |
+| Exclude | 4 |
+| Baseline candidate | 4 |
+| Transform only | 2 |
+| Target or eligibility only | 2 |
+| Identifier only | 1 |
+| Total | 63 |
+
+### Engineered Feature Review
+
+- Original engineered features retained: 8
+- New engineered feature introduced: 1
+- Total engineered register entries: 9
+- Baseline candidates: 6
+- Conditional candidates: 2
+- Superseded features: 1
+
+Hours_Until_Deadline replaces Days_Until_Deadline
+in the proposed initial baseline.
+
+The original definition remains in the register
+for traceability.
+
+### Provisional Baseline Allowlist
+
+Original features:
+
+1. Service_Level
+2. Weight_kg
+3. Parcel_Count
+4. Promised_Transit_Days
+
+Engineered features:
+
+5. Pickup_Hour
+6. Pickup_DayOfWeek
+7. Pickup_Month
+8. Is_Weekend
+9. Weight_Per_Parcel
+10. Hours_Until_Deadline
+
+Total: 10 proposed predictors.
+
+### Leakage Prevention
+
+- Exclude actual delivery timestamps from predictors.
+- Exclude final delivery status from predictors.
+- Exclude outcome-related delay information.
+- Exclude scan events from the initial baseline.
+- Hold observed weather pending temporal validation.
+- Hold actual staffing and overtime information.
+- Require historical validity for master-data joins.
+- Do not use retrospective timestamp corrections
+  as scoring-time information without validation.
+- Retain pickup scores without dynamic rescoring.
+
+### Generated Reports
+
+| Report | Records |
+|---|---:|
+| revised_feature_register.csv | 63 |
+| revised_engineered_feature_register.csv | 9 |
+| scoring_time_feature_summary.csv | 12 |
+| baseline_feature_allowlist.csv | 10 |
+
+All four generated reports were reviewed.
+Classification counts reconcile with the registers.
+
+Reports remain excluded from Git.
+
+### Governance and Limitations
+
+This stage is a rule-based feature availability
+review, not statistical feature selection.
+
+All baseline candidates remain provisional.
+
+Scoring-time availability, data quality, feature
+redundancy and historical validity require further
+validation.
+
+No raw source records modified.
+No dataset joins performed.
+No engineered feature values calculated.
+No predictive model trained.
+
+Formal dataset and feature approvals remain pending.
+
+### Reproduction
+
+Run from the project root:
+
+```powershell
+python scripts/10b_scoring_time_feature_review.py
+```
+
+### Jira Reference
+
+G5ITP-31 - Register scoring-time features and
+build transparent baseline.
+
+### Next Stage
+
+Provisional Modelling Dataset Preparation.
+
+Prepare leakage-safe feature transformations,
+historical eligibility, chronological partitions
+and reusable baseline pipelines.
+
+Model fitting remains subject to required
+data and feature validation.
+
