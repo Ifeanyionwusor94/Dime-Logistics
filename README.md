@@ -802,3 +802,103 @@ No predictive model has been trained.
 Prepare the provisional modelling dataset, validate
 feature availability, prevent data leakage and establish
 a chronological model evaluation strategy.
+
+
+
+## 12. Stage 9D - Timestamp Reconciliation
+
+### Date
+13 December 2026
+
+### Objective
+Reproduce the revised historical prediction target
+following the BA-DA-DS Technical Handoff v0.3,
+KPI Definitions v0.13 and Business Rules v0.14.
+
+### Python Implementation
+
+Script:
+`scripts/09d_timestamp_reconciliation.py`
+
+The investigation includes:
+
+- Exact duplicate removal.
+- Explicit timestamp format validation.
+- Scan-corroborated pickup and delivery corrections.
+- Recovery of missing actual delivery timestamps.
+- Historical prediction target reconstruction.
+- Comparison with previous Stage 9B results.
+- Preservation of original records and correction lineage.
+
+### Reconciliation Results
+
+| Metric | Previous Stage 9B | Corrected Stage 9D |
+|---|---:|---:|
+| Unique shipments | 9,004 | 9,004 |
+| Eligible shipments | 8,641 | 8,646 |
+| Excluded shipments | 363 | 358 |
+| On-time deliveries | 7,097 | 7,097 |
+| Late deliveries | 1,544 | 1,549 |
+| On-time delivery rate | 82.13% | 82.08% |
+| Late-delivery rate | 17.87% | 17.92% |
+
+### Timestamp Validation Findings
+
+- 12 scan-corroborated timestamp swaps verified.
+- 60 missing actual delivery timestamps recovered.
+- 8 ambiguous pickup timestamps corroborated.
+- 8 equal-day/month scan timestamps classified.
+- 56 ambiguous scan timestamps remain flagged.
+- 5 additional eligible late shipments identified.
+- Previous Stage 9B aggregate results reproduced.
+- All 20 programmed reconciliation checks passed.
+- Original source files remain unchanged.
+
+### Generated Reports
+
+- timestamp_swap_audit.csv
+- ambiguous_pickup_audit.csv
+- missing_actual_recovery_audit.csv
+- timestamp_reconciliation_summary.csv
+- prediction_target_comparison.csv
+- newly_eligible_shipments.csv
+- corrected_prediction_target_summary.csv
+- unresolved_timestamp_exceptions.csv
+- timestamp_reconciliation_checks.csv
+- corrected_historical_labels.csv
+
+Reports are retained locally and excluded from Git
+to protect shipment-level information.
+
+### Governance and Limitations
+
+The prediction target and scoring specification
+were formally approved under G5ITP-16.
+
+Stage 9D reproduces the expected provisional
+reconciliation results. Passing the programmed
+checks does not constitute formal dataset approval.
+
+Data Analyst reconciliation, scoring-time feature
+availability and independent QA remain necessary.
+
+No predictive model has been trained.
+No original source records have been modified.
+
+### Reproduction
+
+Run from the project root:
+
+```powershell
+python scripts/09d_timestamp_reconciliation.py
+```
+
+### Jira References
+
+- G5ITP-16: Prediction target and scoring point.
+- G5ITP-31: Feature register and baseline model.
+
+### Next Stage
+
+Stage 10B - Revised Feature Selection and
+Scoring-Time Availability Review.
