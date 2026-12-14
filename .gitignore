@@ -15,8 +15,8 @@ data/processed/
 reports/
 
 # Environment variables and credentials
-.env
-.env.*
 
 # Jupyter notebook checkpoints
 .ipynb_checkpoints/
+config.bat
+node_modules

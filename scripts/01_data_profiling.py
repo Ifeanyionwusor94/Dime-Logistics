@@ -9,6 +9,8 @@
 import pandas as pd
 from pathlib import Path
 
+import utils.transport
+import utils.session
 # 2. Define project paths
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_DATA = PROJECT_ROOT / "data" / "raw"

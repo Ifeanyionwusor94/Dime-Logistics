@@ -1313,3 +1313,213 @@ The dataset remains provisional.
 No baseline or candidate predictive model has been
 trained.
 
+
+
+
+---
+
+## Stage 12A — DA–DS Timestamp Reconciliation
+
+**Date:** 14 December 2026
+
+**Status:** Technical reconciliation completed; formal dataset approval pending.
+
+### Objective
+
+The objective of Stage 12A was to reconcile the Data Analyst
+(DA) timestamp corrections with the Data Science (DS)
+historical prediction labels and assess their implications
+for the provisional modelling dataset.
+
+This stage was conducted without modifying the historical
+labels, adopting retrospectively corrected predictors or
+training any predictive model.
+
+### Python Script
+
+`scripts/12a_da_ds_reconciliation.py`
+
+### Input Data
+
+- DA timestamp corrections v0.1
+- Stage 9D corrected historical labels
+- Stage 11 provisional modelling evidence
+- Approved prediction target and scoring-point specification
+
+The validated DA correction file contained 12 records
+representing 12 unique shipments.
+
+An earlier unverified 56-record file was retained separately
+and excluded from this reconciliation.
+
+### Methodology
+
+The reconciliation was conducted through the following
+activities:
+
+1. Initial input and shipment identifier validation.
+2. Detailed timestamp comparison.
+3. Historical eligibility reconciliation.
+4. Historical delivery outcome reconciliation.
+5. Retrospective feature impact assessment.
+6. Consolidated technical validation.
+7. Final governance and modelling readiness review.
+
+### Historical Eligibility and Outcome Reconciliation
+
+| Metric | Result |
+|---|---:|
+| DA correction records | 12 |
+| Unique corrected shipments | 12 |
+| Previously eligible shipments | 7 |
+| Newly recovered eligible shipments | 5 |
+| Individual eligibility matches | 12 |
+| Individual outcome matches | 12 |
+| On-time corrected shipments | 7 |
+| Late corrected shipments | 5 |
+
+The five recovered late shipments were already included
+in the Stage 9D corrected historical population.
+
+Consequently, no additional shipments were inserted and
+no historical prediction labels required modification
+as a result of these 12 corrections.
+
+### Timestamp-Dependent Feature Impact
+
+| Feature | Compared | Changed | Unchanged |
+|---|---:|---:|---:|
+| Pickup_Hour | 12 | 12 | 0 |
+| Pickup_DayOfWeek | 12 | 12 | 0 |
+| Pickup_Month | 12 | 0 | 12 |
+| Is_Weekend | 12 | 9 | 3 |
+| Hours_Until_Deadline | 12 | 12 | 0 |
+| Total | 60 | 45 | 15 |
+
+A total of 45 out of 60 compared feature values changed,
+representing a retrospective feature change rate of 75%.
+
+The five original negative deadline-hour cases were
+resolved retrospectively following timestamp correction.
+
+However, retrospective correction does not establish
+that corrected information was available at the original
+pickup scoring point.
+
+### Consolidated Technical Validation
+
+| Validation Stage | Total | Passed | Failed |
+|---|---:|---:|---:|
+| Initial Validation | 8 | 8 | 0 |
+| Timestamp Comparison | 8 | 8 | 0 |
+| Eligibility Validation | 17 | 17 | 0 |
+| Feature Impact | 13 | 13 | 0 |
+| Total | 46 | 46 | 0 |
+
+All 46 reported technical validation checks passed,
+representing a 100% technical validation pass rate.
+
+### Historical Modelling Population
+
+The existing provisional historical modelling population
+remains unchanged.
+
+| Metric | Result |
+|---|---:|
+| Unique source shipments | 9,004 |
+| Eligible historical shipments | 8,646 |
+| Excluded shipments | 358 |
+| On-time shipments | 7,097 |
+| Late shipments | 1,549 |
+| On-time rate | 82.08% |
+| Late delivery rate | 17.92% |
+| Provisional predictors | 10 |
+| Historical labels modified | 0 |
+| Models trained | 0 |
+
+### Data Leakage Prevention
+
+The retrospective timestamp corrections were assessed
+separately from the Stage 11 provisional predictors.
+
+Corrected pickup timestamps and derived feature values
+were not adopted into the modelling dataset because
+their historical scoring-time availability has not yet
+been established.
+
+The existing Stage 11 provisional dataset was retained
+unchanged.
+
+### Governance Decisions
+
+| Governance Item | Status |
+|---|---|
+| DA–DS timestamp reconciliation | Technically reconciled |
+| Historical eligibility reconciliation | Technically reconciled |
+| Historical outcome reconciliation | Technically reconciled |
+| Historical label revision | Not required for these 12 shipments |
+| Retrospective feature impact | Assessed |
+| Corrected predictor adoption | Pending approval |
+| Stage 11 provisional dataset | Retain unchanged |
+| Historical scoring-time availability | Pending |
+| Authoritative cleaned dataset | Pending |
+| Remaining timestamp exceptions | Pending |
+| Numerical outlier validation | Pending |
+| Timezone and DST validation | Pending |
+| Chronological label availability | Pending |
+| Completed shipment selection bias | Pending |
+| Formal dataset approval | Pending |
+| Baseline model training | Not authorised |
+
+### Generated Evidence
+
+Key local evidence files include:
+
+- `stage12a_initial_validation_checks.csv`
+- `stage12a_timestamp_comparison_summary.csv`
+- `stage12a_timestamp_parse_summary.csv`
+- `stage12a_eligibility_validation_checks.csv`
+- `stage12a_feature_impact_summary.csv`
+- `stage12a_feature_impact_population.csv`
+- `stage12a_feature_impact_checks.csv`
+- `stage12a_final_validation_summary.csv`
+- `stage12a_final_governance_register.csv`
+
+These reports are retained locally within the reports
+directory. Record-level operational data must not be
+committed to the GitHub repository.
+
+### Reproducibility
+
+Execute the reconciliation script from the project root
+using the configured Python virtual environment:
+
+```powershell
+python scripts/12a_da_ds_reconciliation.py
+```
+
+The required local input files must be available before
+execution.
+
+### Conclusion
+
+Stage 12A successfully reconciled the 12 DA timestamp
+corrections against the existing DS historical labels.
+
+All 46 reported technical validation checks passed.
+
+The analysis confirmed that the five recovered late
+shipments were already incorporated into the corrected
+historical population of 8,646 eligible shipments.
+
+Although the retrospective corrections resolved five
+negative deadline-hour cases and changed 45 feature
+values, corrected predictors have not been authorised
+for modelling.
+
+Formal dataset approval and scoring-time availability
+validation remain outstanding.
+
+No baseline or candidate predictive model has been
+trained.
+
